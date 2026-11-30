@@ -19,7 +19,7 @@
 enqueueJobs <- function(package, directory, dbfile="", addfailed=FALSE) {
 
     if (!is.null(cfg <- getConfig())) {
-        if ("setup" %in% names(cfg)) source(cfg$setup)
+        if ("setup" %in% names(cfg) && nzchar(cfg$setup)) source(cfg$setup)
         if ("libdir" %in% names(cfg)) {
             fullLibDir <- normalizePath(cfg$libdir, mustWork = FALSE)
             .libPaths(fullLibDir)
@@ -85,7 +85,7 @@ enqueueJobs <- function(package, directory, dbfile="", addfailed=FALSE) {
 ##' @rdname enqueueJobs
 enqueueDepends <- function(package, directory) {
     if (!is.null(cfg <- getConfig())) {
-        if ("setup" %in% names(cfg)) source(cfg$setup)
+        if ("setup" %in% names(cfg) && nzchar(cfg$setup)) source(cfg$setup)
         if ("libdir" %in% names(cfg)) {
             fullLibDir <- normalizePath(cfg$libdir, mustWork = FALSE)
             .libPaths(fullLibDir)

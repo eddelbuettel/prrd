@@ -1,3 +1,9 @@
+2026-11-30  Dirk Eddelbuettel  <edd@debian.org>
+
+	* R/summarise.R (.runExtended): Ensure empty filename files are not
+	* R/dequeue.R (dequeueJobs,dequeueDepends): Idem
+	* R/enqueue.R (enqueueJobs,enqueueDepends): Idem
+
 2026-11-28  Dirk Eddelbuettel  <edd@debian.org>
 
 	* R/summarise.R (.runExtended): Add addFailed = FALSE to

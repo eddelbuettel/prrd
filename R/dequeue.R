@@ -33,7 +33,7 @@ dequeueJobs <- function(package, directory, exclude = NULL, date = format(Sys.Da
     env <- character()
 
     if (!is.null(cfg <- getConfig())) {
-        if ("setup" %in% names(cfg)) source(cfg$setup)
+        if ("setup" %in% names(cfg) && nzchar(cfg$setup)) source(cfg$setup)
         if ("workdir" %in% names(cfg)) {
             wd <- cfg$workdir
             if (!dir.exists(wd)) {
@@ -150,7 +150,7 @@ dequeueDepends <- function(package, directory) {
     q <- ensure_queue("depends", db = db)
 
     if (!is.null(cfg <- getConfig())) {
-        if ("setup" %in% names(cfg)) source(cfg$setup)
+        if ("setup" %in% names(cfg) && nzchar(cfg$setup)) source(cfg$setup)
         if ("libdir" %in% names(cfg)) {
             fullLibDir <- normalizePath(cfg$libdir, mustWork = FALSE)
             .libPaths(fullLibDir)

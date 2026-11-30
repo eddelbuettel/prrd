@@ -139,7 +139,7 @@ summariseQueue <- function(package, directory, dbfile="", extended=FALSE, foghor
 .runExtended <- function(res, foghorn=FALSE) {
     wd <- getwd() 	# fallback default
     if (!is.null(cfg <- getConfig())) {
-        if ("setup" %in% names(cfg)) source(cfg$setup)
+        if ("setup" %in% names(cfg) && nzchar(cfg$setup)) source(cfg$setup)
         if ("workdir" %in% names(cfg)) {
             wd <- cfg$workdir
             if (!dir.exists(wd)) {
