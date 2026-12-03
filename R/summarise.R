@@ -1,7 +1,7 @@
 
-##' Summarise results from (potentially parallel) reverse-dependency check
+##' @title Summarise results from (potentially parallel) reverse-dependency check
 ##'
-##' @title Summarisse results from a reverse-dependency check
+##' @description Summarises results from a reverse-dependency check
 ##' @param package A character variable denoting a package
 ##' @param directory A character variable denoting a directory
 ##' @param dbfile A character variable for an optional override which, if

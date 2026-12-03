@@ -27,48 +27,47 @@ getDatabaseConnection <- function(file) {
        runner    INTEGER,
        host      TEXT);'
 
-##' @rdname getDatabaseConnection
-createTable <- function(con) {
-    dbExecute(con, "BEGIN EXCLUSIVE")
-    sql <- .createTableSQL
-    dbExecute(con, sql)
-    dbExecute(con, "COMMIT")
-}
+## ## ' @ rdname getDatabaseConnection
+## createTable <- function(con) {
+##     dbExecute(con, "BEGIN EXCLUSIVE")
+##     sql <- .createTableSQL
+##     dbExecute(con, sql)
+##     dbExecute(con, "COMMIT")
+## }
 
-
-##' @rdname getDatabaseConnection
-insertRow <- function(con, df) {
-    dbExecute(con, "BEGIN EXCLUSIVE")
-    ##sql <- "INSERT INTO results (package, version, result, starttime, endtime,
-    ##                              runtime, runner, host)
-    ##         VALUES (?package, ?version, ?result, ?starttime, ?endtime,
-    ##                 ?runtime, ?runner, ?host)"
-    ## cmd <- sqlInterpolate(con, sql,
-    ##                       package   = df$package,
-    ##                       version   = df$version,
-    ##                       result    = df$result,
-    ##                       starttime = df$starttime,
-    ##                       endtime   = df$endtime,
-    ##                       runtime   = df$runtime,
-    ##                       runner    = df$runner,
-    ##                       host      = df$host)
-    ## print(cmd)
-    dbWriteTable(con, "results", df, append=TRUE, overwrite=FALSE)
-    dbExecute(con, "COMMIT")
-    NULL
-}
+## ## ' @ rdname getDatabaseConnection
+## insertRow <- function(con, df) {
+##     dbExecute(con, "BEGIN EXCLUSIVE")
+##     ##sql <- "INSERT INTO results (package, version, result, starttime, endtime,
+##     ##                              runtime, runner, host)
+##     ##         VALUES (?package, ?version, ?result, ?starttime, ?endtime,
+##     ##                 ?runtime, ?runner, ?host)"
+##     ## cmd <- sqlInterpolate(con, sql,
+##     ##                       package   = df$package,
+##     ##                       version   = df$version,
+##     ##                       result    = df$result,
+##     ##                       starttime = df$starttime,
+##     ##                       endtime   = df$endtime,
+##     ##                       runtime   = df$runtime,
+##     ##                       runner    = df$runner,
+##     ##                       host      = df$host)
+##     ## print(cmd)
+##     dbWriteTable(con, "results", df, append=TRUE, overwrite=FALSE)
+##     dbExecute(con, "COMMIT")
+##     NULL
+## }
 
 .createRunDataSQL <- 'CREATE TABLE IF NOT EXISTS metadata (
        package   TEXT,
        version   TEXT,
        date      DATE);'
 
-##' @rdname getDatabaseConnection
-createRunDataTable <- function(con) {
-    dbExecute(con, "BEGIN EXCLUSIVE")
-    dbExecute(con, .createRunDataSQL)
-    dbExecute(con, "COMMIT")
-}
+## ## ' @ rdname getDatabaseConnection
+## createRunDataTable <- function(con) {
+##     dbExecute(con, "BEGIN EXCLUSIVE")
+##     dbExecute(con, .createRunDataSQL)
+##     dbExecute(con, "COMMIT")
+## }
 
 
 ## Borrowed with grateful acknowledgements from liteq 1.2.0

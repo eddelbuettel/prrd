@@ -20,7 +20,9 @@ runSanityChecks <- function() {
                  call.=FALSE)
         .pkgenv[["xvfb"]] <- "xvfb-run-safe --server-args=\"-screen 0 1024x768x24\""
 
-	if (Sys.getlocale() == "C")
+	if (Sys.getlocale() == "C" ||
+            Sys.getlocale("LC_CTYPE") == "C" ||
+            Sys.getlocale("LC_COLLATE") == "C")
 	   stop("Please set up proper 'en_US' (or alike) locale", call. = FALSE)
 	}
 
