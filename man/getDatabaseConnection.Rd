@@ -24,7 +24,7 @@ insertRowLocked(file, df)
 
 createRunDataTableLocked(file)
 
-dbWriteTableLocked(file, table, df, append = FALSE, overwrite = TRUE)
+dbWriteTableLocked(file, table, df, append = TRUE, overwrite = FAlSE)
 }
 \arguments{
 \item{file}{A character variable pointing to a sqlite3 file}
@@ -41,9 +41,9 @@ dbWriteTableLocked(file, table, df, append = FALSE, overwrite = TRUE)
 
 \item{table}{Character value with the database table to write to}
 
-\item{append}{Boolean value whether to append to table or not, depends to \sQuote{FALSE}}
+\item{append}{Boolean value whether to append to table or not, depends to \sQuote{TRUE}}
 
-\item{overwrite}{Boolean value whether to overwrite table or not, depends to \sQuote{TRUE}}
+\item{overwrite}{Boolean value whether to overwrite table or not, depends to \sQuote{FALSE}}
 }
 \value{
 A connection object

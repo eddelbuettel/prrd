@@ -70,7 +70,7 @@ enqueueJobs <- function(package, directory, dbfile="", addfailed=FALSE) {
     dat <- data.frame(package=package,
                       version=format(packageVersion(package)),
                       date=format(Sys.Date()))
-    dbWriteTableLocked(db, "metadata", dat, append=TRUE, overwrite=FALSE) # consider append=FALSE, overwrite=TRUE?
+    dbWriteTableLocked(db, "metadata", dat, append=TRUE, overwrite=FALSE)
 
     n <- nrow(work)
     for (i in seq_len(n)) {

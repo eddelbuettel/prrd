@@ -165,9 +165,9 @@ createRunDataTableLocked <- function(file) {
 
 ##' @rdname getDatabaseConnection
 ##' @param table Character value with the database table to write to
-##' @param append Boolean value whether to append to table or not, depends to \sQuote{FALSE}
-##' @param overwrite Boolean value whether to overwrite table or not, depends to \sQuote{TRUE}
-dbWriteTableLocked <- function(file, table, df, append=FALSE, overwrite=TRUE) {
+##' @param append Boolean value whether to append to table or not, depends to \sQuote{TRUE}
+##' @param overwrite Boolean value whether to overwrite table or not, depends to \sQuote{FALSE}
+dbWriteTableLocked <- function(file, table, df, append=TRUE, overwrite=FAlSE) {
     con <- getDatabaseConnection(file)
     on.exit(dbDisconnect(con))
     dbWithWriteTransaction(con,

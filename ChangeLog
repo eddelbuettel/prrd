@@ -1,3 +1,8 @@
+2026-12-04  Dirk Eddelbuettel  <edd@debian.org>
+
+	* R/db.R (dbWriteTableLocked): Switch defaults for append and overwrite
+	* man/getDatabaseConnection.Rd: Regenerated
+
 2026-12-03  Dirk Eddelbuettel  <edd@debian.org>
 
 	* R/checks.R (runSanityChecks): Check additional locales
