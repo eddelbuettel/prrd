@@ -1,11 +1,11 @@
 #!/usr/bin/env r
 #
 ## configuration for docopt
-doc <- "Usage: summarizeJobs.r [-p PACKAGE] [-e] [-f] [-h] [-x] [QUEUEFILE]
+doc <- "Usage: summariseJobs.r [-p PACKAGE] [-e] [-f] [-h] [-x] [QUEUEFILE]
 
 -p --package PACKAGE  name used in output text [default: unknown]
 -e --extended         run extended summary looking at failures [default: false]
--f --foghorn          if extended, also use 'foghorn' package for detauls [default: false]
+-f --foghorn          if extended, also use 'foghorn' package for details [default: false]
 -h --help             show this help text
 -x --usage            show help and short example usage"
 

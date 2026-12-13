@@ -3,6 +3,7 @@
 	* inst/scripts/enqueueJobs.r: Tweak help and usage display making
 	package argument 'optional' but be a null-op when missing
 	* inst/scripts/dequeueJobs.r: Idem
+	* inst/scripts/summariseJobs.r: Fix two typos
 
 	* R/db.R (getDatabaseConnection): Use 'synchronous="normal" as WAL
 	mode used, increate busy_timeout
