@@ -1,5 +1,9 @@
 2026-12-13  Dirk Eddelbuettel  <edd@debian.org>
 
+	* inst/scripts/enqueueJobs.r: Tweak help and usage display making
+	package argument 'optional' but be a null-op when missing
+	* inst/scripts/dequeueJobs.r: Idem
+
 	* R/db.R (getDatabaseConnection): Use 'synchronous="normal" as WAL
 	mode used, increate busy_timeout
 
