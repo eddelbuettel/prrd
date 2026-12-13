@@ -9,11 +9,12 @@
 ##' @return A connection object
 ##' @author Dirk Eddelbuettel
 getDatabaseConnection <- function(file) {
-    con <- dbConnect(SQLite(), file, synchronous=NULL)
+    # Connections are short-lived: file opened, operation executed, connection closed
+    con <- dbConnect(SQLite(), file, synchronous="normal")
     # Change the journal mode to Write-Ahead Logging (WAL) for better performance
     dbExecute(con, "PRAGMA journal_mode = WAL")
     # Set a busy timeout (in milliseconds) to prevent concurrent locking errors
-    dbExecute(con, "PRAGMA busy_timeout = 2000")
+    dbExecute(con, "PRAGMA busy_timeout = 5000")
     con
 }
 

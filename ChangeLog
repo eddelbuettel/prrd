@@ -1,3 +1,8 @@
+2026-12-13  Dirk Eddelbuettel  <edd@debian.org>
+
+	* R/db.R (getDatabaseConnection): Use 'synchronous="normal" as WAL
+	mode used, increate busy_timeout
+
 2026-12-04  Dirk Eddelbuettel  <edd@debian.org>
 
 	* R/db.R (dbWriteTableLocked): Switch defaults for append and overwrite
