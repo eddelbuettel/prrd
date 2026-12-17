@@ -24,6 +24,6 @@ See https://dirk.eddelbuettel.com/code/prrd.html for more information.\n")
     q("no")
 }
 
-if (is.null(opt$package)) q("no")
+if (is.null(opt$PACKAGE)) q("no")
 
 prrd::enqueueJobs(opt$PACKAGE, opt$queue, opt$dbfile, opt$addfailed)
